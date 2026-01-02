@@ -1,0 +1,77 @@
+server:
+  port: 9999
+
+spring:
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    database: 4
+    password:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/magic-api-new?autoReconnect=true&useUnicode=true&characterEncoding=utf-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+    initialSize: 10
+    minIdle: 10
+    maxActive: 100
+    maxWait: 60000
+    timeBetweenEvictionRunsMillis: 300000
+    minEvictableIdleTimeMillis: 3600000
+    validationQuery: SELECT 1 FROM DUAL
+    testWhileIdle: true
+    testOnBorrow: false
+    testOnReturn: false
+    poolPreparedStatements: true
+    maxPoolPreparedStatementPerConnectionSize: 20
+
+# Magic API 配置
+magic-api:
+  web: /api/web
+  show-sql: true # 配置打印SQL
+  sql-column-case: camel
+  security:
+    username: admin # 登录用的用户名
+    password: 123456 # 登录用的密码
+  support-cross-domain: true # 跨域支持，默认开启
+  resource:
+    type: database  # 配置接口存储方式，这里选择存在数据库中
+    table-name: magic_api_file  # 数据库中的表名
+    prefix: /  # 前缀
+  auto-import-module: db, http, redis, env, log  # 自动导入模块，这里选择从数据库中自动导入
+  backup: #备份相关配置
+    enable: true #是否启用
+    max-history: -1 #备份保留天数，-1为永久保留
+    table-name: magic_api_backup #使用数据库存储备份时的表名
+  page:
+    page: page
+    size: size
+  cache:
+    enable: true  # 开启缓存，默认是不开启的
+    ttl: 3600000 # 有效期1小时，默认-1 即永不过期
+  response-code:
+    success: 200 # 执行成功的code值
+    invalid: 400 # 参数验证未通过的code值
+    exception: 500 # 执行出现异常的code值
+  swagger:
+    enable: true # 开启Swagger文档生成
+    base-package: com.example.magicapi # Swagger扫描包路径
+    title: Magic API 演示项目 # API文档标题
+    description: 基于Magic API框架的快速开发演示项目API文档 # API文档描述
+    version: 1.0.0 # API版本
+
+# 日志配置
+logging:
+  level:
+    org.ssssssss.magicapi: debug
+    com.alibaba.druid: info
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"

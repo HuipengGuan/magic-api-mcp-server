@@ -1,0 +1,79 @@
+server:
+  port: 9999
+
+ai: # AI 相关配置
+  llm:  # LLM 相关配置
+    deepseek: # DeepSeek 相关配置
+      api-url: https://api.deepseek.ai/v1/chat/completions
+      api-key: ${DEEPSEEK_API_KEY}  # 生产环境使用环境变量
+
+spring:
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+
+  redis:
+    host: ${REDIS_HOST:redis.prod.example.com}
+    port: ${REDIS_PORT:6379}
+    database: 4
+    password: ${REDIS_PASSWORD}
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:mysql.prod.example.com}:3306/magic_api_prod?autoReconnect=true&useUnicode=true&characterEncoding=utf-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    initialSize: 10
+    minIdle: 10
+    maxActive: 100
+    maxWait: 60000
+    timeBetweenEvictionRunsMillis: 300000
+    minEvictableIdleTimeMillis: 3600000
+    validationQuery: SELECT 1 FROM DUAL
+    testWhileIdle: true
+    testOnBorrow: false
+    testOnReturn: false
+    poolPreparedStatements: true
+    maxPoolPreparedStatementPerConnectionSize: 20
+
+# Magic API 配置
+magic-api:
+  web: /api/web
+  show-sql: false # 生产环境关闭SQL打印
+  sql-column-case: camel
+  security:
+    username: ${MAGIC_API_USERNAME:admin}
+    password: ${MAGIC_API_PASSWORD}
+  support-cross-domain: true
+  resource:
+    type: database
+    table-name: magic_api_file
+    prefix: /
+    auto-import-module: db, http, redis, env, log
+  page:
+    page: page
+    size: size
+  cache:
+    enable: true
+    ttl: 3600000
+  response-code:
+    success: 200
+    invalid: 400
+    exception: 500
+  swagger:
+    enable: false # 生产环境关闭Swagger
+    base-package: com.example.magicapi
+    title: Magic API 演示项目
+    description: 基于Magic API框架的快速开发演示项目API文档
+    version: 1.0.0
+
+# 日志配置
+logging:
+  level:
+    org.ssssssss.magicapi: info
+    com.alibaba.druid: warn
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"
